@@ -3,6 +3,59 @@
     {
       "source": "/admin",
       "destination": "/admin/index.html"
+    },
+    {
+      "source": "/pt",
+      "destination": "/pt/index.html"
+    },
+    {
+      "source": "/pt/",
+      "destination": "/pt/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "cda_lang",
+          "value": "pt"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "destination": "/pt/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "BR"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        },
+        {
+          "type": "cookie",
+          "key": "cda_lang",
+          "value": "es"
+        }
+      ],
+      "destination": "/pt/",
+      "permanent": false
     }
   ]
 }
